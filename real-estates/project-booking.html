@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Project | Elite Bungalows</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .projects-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        .projects-showcase {
+            padding: 80px 0;
+            background: var(--light);
+        }
+        
+        .project-detail-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 4rem;
+            transition: var(--transition);
+        }
+        
+        .project-detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .project-header {
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .project-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .project-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        .project-gallery {
+            position: relative;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .gallery-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+        }
+        
+        .thumbnail {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .thumbnail:hover {
+            opacity: 0.8;
+        }
+        
+        .project-details {
+            padding: 3rem;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .spec-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            width: 30px;
+        }
+        
+        .features-list {
+            columns: 2;
+            margin: 1.5rem 0;
+        }
+        
+        .features-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .features-list i {
+            color: var(--primary);
+        }
+        
+        .project-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-book {
+            flex: 1;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-book:hover {
+            background: #b8945b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-virtual {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-virtual:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .comparison-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .comparison-table {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+        }
+        
+        .table-header {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 1rem;
+            font-weight: 600;
+        }
+        
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .table-row:nth-child(even) {
+            background: var(--light);
+        }
+        
+        .table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .featured-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .project-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-list {
+                columns: 1;
+            }
+            
+            .project-actions {
+                flex-direction: column;
+            }
+            
+            .table-header,
+            .table-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .table-header div:not(:first-child),
+            .table-row div:not(:first-child) {
+                border-top: 1px solid #eee;
+                padding-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html" style="text-decoration: none; color: inherit;">Elite<span>Bungalows</span></a></h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#projects" class="nav-link">Projects</a>
+                <a href="index.html#amenities" class="nav-link">Amenities</a>
+                <a href="index.html#gallery" class="nav-link">Gallery</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+                <a href="project-booking.html" class="nav-link active">Book Now</a>
+            </div>
+            <div class="nav-cta">
+                <button class="cta-btn" onclick="window.location.href='book-visit.html'">Book Site Visit</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Projects Hero Section -->
+    <section class="projects-hero">
+        <div class="container">
+            <h1 class="hero-title animate-fade-in">Choose Your Dream Bungalow</h1>
+            <p class="hero-subtitle animate-fade-in-delay">
+                Select from our exclusive collection of luxury bungalows
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="projects-showcase">
+        <div class="container">
+            <!-- Heritage Collection -->
+            <div class="project-detail-card" id="heritage">
+                <div class="project-header">
+                    <h2>Heritage Collection</h2>
+                    <p>3 BHK Luxury Bungalow • 3500 Sq.Ft.</p>
+                    <div class="project-price">₹4.5 Crore* Onwards</div>
+                    <div class="featured-badge">Most Popular</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-gallery">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600" alt="Heritage Bungalow" class="main-image" id="heritage-main">
+                        <div class="gallery-thumbnails">
+                            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=200" alt="Living Room" class="thumbnail" onclick="changeImage('heritage', this.src)">
+                            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=200" alt="Bedroom" class="thumbnail" onclick="changeImage('heritage', this.src)">
+                            <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=200" alt="Kitchen" class="thumbnail" onclick="changeImage('heritage', this.src)">
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3>Elegant Living Redefined</h3>
+                        <p>Experience the perfect blend of traditional elegance and modern comfort with our Heritage Collection. Designed for families who appreciate sophistication.</p>
+                        
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-ruler-combined"></i>
+                                <div>
+                                    <strong>3500 Sq.Ft.</strong>
+                                    <div>Carpet Area</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-bed"></i>
+                                <div>
+                                    <strong>3 BHK</strong>
+                                    <div>Configuration</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-car"></i>
+                                <div>
+                                    <strong>2 Cars</strong>
+                                    <div>Parking</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>18 Months</strong>
+                                    <div>Possession</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4>Key Features:</h4>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Spacious Living Room</li>
+                            <li><i class="fas fa-check"></i> Modular Kitchen</li>
+                            <li><i class="fas fa-check"></i> 3 Master Bedrooms</li>
+                            <li><i class="fas fa-check"></i> Private Garden</li>
+                            <li><i class="fas fa-check"></i> 2 Car Parking</li>
+                            <li><i class="fas fa-check"></i> Vitrified Flooring</li>
+                            <li><i class="fas fa-check"></i> Italian Marble</li>
+                            <li><i class="fas fa-check"></i> Smart Home Ready</li>
+                        </ul>
+                        
+                        <div class="project-actions">
+                            <button class="btn-book" onclick="bookProject('Heritage Collection', '3 BHK', '3500', '4.5')">
+                                <i class="fas fa-calendar-check"></i>
+                                Book This Bungalow
+                            </button>
+                            <button class="btn-virtual" onclick="openVirtualTour('heritage')">
+                                <i class="fas fa-vr-cardboard"></i>
+                                Virtual Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Royal Collection -->
+            <div class="project-detail-card" id="royal">
+                <div class="project-header">
+                    <h2>Royal Collection</h2>
+                    <p>4 BHK Premium Bungalow • 4500 Sq.Ft.</p>
+                    <div class="project-price">₹6.2 Crore* Onwards</div>
+                    <div class="featured-badge">Luxury Choice</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-gallery">
+                        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600" alt="Royal Bungalow" class="main-image" id="royal-main">
+                        <div class="gallery-thumbnails">
+                            <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=200" alt="Exterior" class="thumbnail" onclick="changeImage('royal', this.src)">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200" alt="Pool" class="thumbnail" onclick="changeImage('royal', this.src)">
+                            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=200" alt="Bathroom" class="thumbnail" onclick="changeImage('royal', this.src)">
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3>Ultimate Luxury Experience</h3>
+                        <p>The Royal Collection offers unparalleled luxury with premium amenities and exquisite craftsmanship for those who seek the finest in life.</p>
+                        
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-ruler-combined"></i>
+                                <div>
+                                    <strong>4500 Sq.Ft.</strong>
+                                    <div>Carpet Area</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-bed"></i>
+                                <div>
+                                    <strong>4 BHK</strong>
+                                    <div>Configuration</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-car"></i>
+                                <div>
+                                    <strong>4 Cars</strong>
+                                    <div>Parking</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>24 Months</strong>
+                                    <div>Possession</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4>Premium Features:</h4>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Private Swimming Pool</li>
+                            <li><i class="fas fa-check"></i> Home Automation</li>
+                            <li><i class="fas fa-check"></i> 4 Master Bedrooms</li>
+                            <li><i class="fas fa-check"></i> Landscaped Garden</li>
+                            <li><i class="fas fa-check"></i> 4 Car Parking</li>
+                            <li><i class="fas fa-check"></i> Jacuzzi in Master Bath</li>
+                            <li><i class="fas fa-check"></i> Private Theater</li>
+                            <li><i class="fas fa-check"></i> Smart Security</li>
+                        </ul>
+                        
+                        <div class="project-actions">
+                            <button class="btn-book" onclick="bookProject('Royal Collection', '4 BHK', '4500', '6.2')">
+                                <i class="fas fa-calendar-check"></i>
+                                Book This Bungalow
+                            </button>
+                            <button class="btn-virtual" onclick="openVirtualTour('royal')">
+                                <i class="fas fa-vr-cardboard"></i>
+                                Virtual Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grand Collection -->
+            <div class="project-detail-card" id="grand">
+                <div class="project-header">
+                    <h2>Grand Collection</h2>
+                    <p>5 BHK Ultra Luxury Bungalow • 5500 Sq.Ft.</p>
+                    <div class="project-price">₹8.5 Crore* Onwards</div>
+                    <div class="featured-badge">Ultimate Luxury</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-gallery">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Grand Bungalow" class="main-image" id="grand-main">
+                        <div class="gallery-thumbnails">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200" alt="Main Entrance" class="thumbnail" onclick="changeImage('grand', this.src)">
+                            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=200" alt="Dining" class="thumbnail" onclick="changeImage('grand', this.src)">
+                            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=200" alt="Master Suite" class="thumbnail" onclick="changeImage('grand', this.src)">
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3>Palatial Living</h3>
+                        <p>The Grand Collection represents the pinnacle of luxury living with expansive spaces, premium amenities, and unmatched elegance for the discerning few.</p>
+                        
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <i class="fas fa-ruler-combined"></i>
+                                <div>
+                                    <strong>5500 Sq.Ft.</strong>
+                                    <div>Carpet Area</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-bed"></i>
+                                <div>
+                                    <strong>5 BHK</strong>
+                                    <div>Configuration</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-car"></i>
+                                <div>
+                                    <strong>6 Cars</strong>
+                                    <div>Parking</div>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>36 Months</strong>
+                                    <div>Possession</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4>Ultimate Features:</h4>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Olympic Size Pool</li>
+                            <li><i class="fas fa-check"></i> Full Home Automation</li>
+                            <li><i class="fas fa-check"></i> 5 Master Suites</li>
+                            <li><i class="fas fa-check"></i> Private Gym & Spa</li>
+                            <li><i class="fas fa-check"></i> 6 Car Parking</li>
+                            <li><i class="fas fa-check"></i> Home Theater</li>
+                            <li><i class="fas fa-check"></i> Wine Cellar</li>
+                            <li><i class="fas fa-check"></i> Smart Home System</li>
+                        </ul>
+                        
+                        <div class="project-actions">
+                            <button class="btn-book" onclick="bookProject('Grand Collection', '5 BHK', '5500', '8.5')">
+                                <i class="fas fa-calendar-check"></i>
+                                Book This Bungalow
+                            </button>
+                            <button class="btn-virtual" onclick="openVirtualTour('grand')">
+                                <i class="fas fa-vr-cardboard"></i>
+                                Virtual Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Compare Collections</h2>
+                <p>Make an informed decision with our detailed comparison</p>
+            </div>
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div>Features</div>
+                    <div>Heritage</div>
+                    <div>Royal</div>
+                    <div>Grand</div>
+                </div>
+                <div class="table-row">
+                    <div>Configuration</div>
+                    <div>3 BHK</div>
+                    <div>4 BHK</div>
+                    <div>5 BHK</div>
+                </div>
+                <div class="table-row">
+                    <div>Carpet Area</div>
+                    <div>3500 Sq.Ft.</div>
+                    <div>4500 Sq.Ft.</div>
+                    <div>5500 Sq.Ft.</div>
+                </div>
+                <div class="table-row">
+                    <div>Price</div>
+                    <div>₹4.5 Cr*</div>
+                    <div>₹6.2 Cr*</div>
+                    <div>₹8.5 Cr*</div>
+                </div>
+                <div class="table-row">
+                    <div>Parking</div>
+                    <div>2 Cars</div>
+                    <div>4 Cars</div>
+                    <div>6 Cars</div>
+                </div>
+                <div class="table-row">
+                    <div>Swimming Pool</div>
+                    <div><i class="fas fa-times" style="color: #e74c3c;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                </div>
+                <div class="table-row">
+                    <div>Home Automation</div>
+                    <div>Basic</div>
+                    <div>Advanced</div>
+                    <div>Full System</div>
+                </div>
+                <div class="table-row">
+                    <div>Private Garden</div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                </div>
+                <div class="table-row">
+                    <div>Home Theater</div>
+                    <div><i class="fas fa-times" style="color: #e74c3c;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                </div>
+                <div class="table-row">
+                    <div>Gym & Spa</div>
+                    <div><i class="fas fa-times" style="color: #e74c3c;"></i></div>
+                    <div><i class="fas fa-times" style="color: #e74c3c;"></i></div>
+                    <div><i class="fas fa-check" style="color: #27ae60;"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite Bungalows</h3>
+                    <p>Creating luxury living spaces that redefine modern lifestyle with elegance and comfort.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="project-booking.html">Book Now</a></li>
+                        <li><a href="book-visit.html">Site Visit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                        <li><a href="mailto:info@elitebungalows.com">info@elitebungalows.com</a></li>
+                        <li><a href="#">Premium Location, South City</a></li>
+                        <li><a href="#">Mumbai - 400001</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Elite Bungalows. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210?text=Hi, I'm interested in booking a bungalow at Elite Bungalows" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Image gallery functionality
+        function changeImage(project, newSrc) {
+            document.getElementById(project + '-main').src = newSrc;
+        }
+
+        // Book project functionality
+        function bookProject(projectName, configuration, area, price) {
+            // Store project details in sessionStorage
+            sessionStorage.setItem('selectedProject', projectName);
+            sessionStorage.setItem('configuration', configuration);
+            sessionStorage.setItem('area', area);
+            sessionStorage.setItem('price', price);
+            
+            // Redirect to booking form with project pre-selected
+            window.location.href = 'book-visit.html?project=' + encodeURIComponent(projectName);
+        }
+
+        // Virtual tour functionality
+        function openVirtualTour(project) {
+            const tourUrls = {
+                'heritage': 'https://example.com/virtual-tour-heritage',
+                'royal': 'https://example.com/virtual-tour-royal',
+                'grand': 'https://example.com/virtual-tour-grand'
+            };
+            
+            window.open(tourUrls[project], '_blank');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.hamburger')?.addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        console.log('Project Booking Page Loaded Successfully! 🏡');
+    </script>
+</body>
+</html>

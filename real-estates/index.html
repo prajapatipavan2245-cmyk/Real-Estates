@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Bungalows | Luxury Living</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Elite<span>Bungalows</span></h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#amenities" class="nav-link">Amenities</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="project-booking.html" class="nav-link">Book Now</a>
+            </div>
+            <div class="nav-cta">
+                <button class="cta-btn" onclick="window.location.href='book-visit.html'">Book Site Visit</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-video">
+            <video autoplay muted loop>
+                <source
+                    src="https://assets.mixkit.co/videos/preview/mixkit-country-house-in-a-rural-setting-42537-large.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">
+                Experience <span>Luxury</span> Living
+            </h1>
+            <p class="hero-subtitle animate-fade-in-delay">
+                Premium 3 & 4 BHK Bungalows with World-Class Amenities
+            </p>
+            <div class="hero-btns animate-fade-in-delay-2">
+                <button class="btn-primary" onclick="window.location.href='project-booking.html'">View All
+                    Projects</button>
+                <button class="btn-secondary" onclick="window.location.href='book-visit.html'">Book Site Visit</button>
+                <button class="btn-primary" style="background: #27ae60;"
+                    onclick="window.location.href='project-booking.html'">
+                    <i class="fas fa-calendar-check"></i> Book Now
+                </button>
+            </div>
+            <div class="hero-features">
+                <div class="feature-card">
+                    <i class="fas fa-home"></i>
+                    <span>3000-5000 Sq.Ft.</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-swimming-pool"></i>
+                    <span>Private Pool</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tree"></i>
+                    <span>Green Landscape</span>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>24/7 Security</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Elite Bungalows</h2>
+                <p>Redefining luxury living since 2010</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Where Dreams Meet Reality</h3>
+                    <p>Elite Bungalows offers meticulously designed luxury residences that blend contemporary
+                        architecture with timeless elegance. Each bungalow is a masterpiece crafted with attention to
+                        detail.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h4>50+</h4>
+                            <p>Happy Families</p>
+                        </div>
+                        <div class="stat">
+                            <h4>10+</h4>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat">
+                            <h4>100%</h4>
+                            <p>RERA Approved</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600" alt="Luxury Bungalow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Bungalow Collections</h2>
+                <p>Choose from our exclusive range of luxury residences</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400"
+                            alt="Heritage Collection">
+                        <div class="project-overlay">
+                            <button class="view-btn"
+                                onclick="window.location.href='project-details.html?project=heritage'">View
+                                Details</button>
+                            <button class="view-btn" style="margin-top: 10px; background: var(--primary);"
+                                onclick="window.location.href='project-booking.html#heritage'">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Heritage Collection</h3>
+                        <p>3 BHK • 3500 Sq.Ft.</p>
+                        <div class="price">₹4.5 Cr* Onwards</div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Private Garden</li>
+                            <li><i class="fas fa-check"></i> Modular Kitchen</li>
+                            <li><i class="fas fa-check"></i> 2 Car Parking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=400"
+                            alt="Royal Collection">
+                        <div class="project-overlay">
+                            <button class="view-btn"
+                                onclick="window.location.href='project-details.html?project=royal'">View
+                                Details</button>
+                            <button class="view-btn" style="margin-top: 10px; background: var(--primary);"
+                                onclick="window.location.href='project-booking.html#royal'">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Royal Collection</h3>
+                        <p>4 BHK • 4500 Sq.Ft.</p>
+                        <div class="price">₹6.2 Cr* Onwards</div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Private Pool</li>
+                            <li><i class="fas fa-check"></i> Home Automation</li>
+                            <li><i class="fas fa-check"></i> 4 Car Parking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400"
+                            alt="Grand Collection">
+                        <div class="project-overlay">
+                            <button class="view-btn"
+                                onclick="window.location.href='project-details.html?project=grand'">View
+                                Details</button>
+                            <button class="view-btn" style="margin-top: 10px; background: var(--primary);"
+                                onclick="window.location.href='project-booking.html#grand'">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Grand Collection</h3>
+                        <p>5 BHK • 5500 Sq.Ft.</p>
+                        <div class="price">₹8.5 Cr* Onwards</div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Swimming Pool</li>
+                            <li><i class="fas fa-check"></i> Smart Home</li>
+                            <li><i class="fas fa-check"></i> Private Theater</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Amenities Section -->
+    <section class="premium-amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Premium Amenities</h2>
+                <p>Luxury living with world-class facilities</p>
+            </div>
+            <div class="amenities-showcase">
+                <div class="amenity-feature">
+                    <div class="amenity-slideshow">
+                        <div class="slideshow-container">
+                            <div class="slide active">
+                                <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=800"
+                                    alt="Swimming Pool">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
+                                    alt="Pool Area">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+                                    alt="Pool View">
+                            </div>
+                        </div>
+                        <div class="slideshow-nav">
+                            <button class="nav-btn prev" onclick="changeSlide(-1, 0)">❮</button>
+                            <button class="nav-btn next" onclick="changeSlide(1, 0)">❯</button>
+                        </div>
+                        <div class="amenity-overlay">
+                            <h3>Infinity Pool</h3>
+                            <p>Temperature controlled with panoramic views</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="amenity-feature">
+                    <div class="amenity-slideshow">
+                        <div class="slideshow-container">
+                            <div class="slide active">
+                                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800"
+                                    alt="Gym Equipment">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"
+                                    alt="Fitness Area">
+                            </div>
+                            <div class="slide">
+                                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800"
+                                    alt="Modern Gym">
+                            </div>
+                        </div>
+                        <div class="slideshow-nav">
+                            <button class="nav-btn prev" onclick="changeSlide(-1, 1)">❮</button>
+                            <button class="nav-btn next" onclick="changeSlide(1, 1)">❯</button>
+                        </div>
+                        <div class="amenity-overlay">
+                            <h3>Fitness Center</h3>
+                            <p>State-of-the-art equipment with personal trainers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Amenities Grid -->
+            <div class="amenities-grid-detailed">
+                <div class="amenity-item-detailed">
+                    <i class="fas fa-spa"></i>
+                    <h4>Spa & Wellness</h4>
+                    <p>Professional spa treatments and massage therapy</p>
+                </div>
+                <div class="amenity-item-detailed">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Fine Dining</h4>
+                    <p>Multi-cuisine restaurant with chef's special</p>
+                </div>
+                <div class="amenity-item-detailed">
+                    <i class="fas fa-gamepad"></i>
+                    <h4>Entertainment</h4>
+                    <p>Private theater and gaming lounge</p>
+                </div>
+                <div class="amenity-item-detailed">
+                    <i class="fas fa-child"></i>
+                    <h4>Kids Play Area</h4>
+                    <p>Safe and fun environment for children</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour Section -->
+    <section class="virtual-tour">
+        <div class="container">
+            <div class="section-header">
+                <h2>Virtual Experience</h2>
+                <p>Explore our bungalows from the comfort of your home</p>
+            </div>
+            <div class="tour-container">
+                <div class="tour-viewer">
+                    <div class="tour-placeholder">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <h3>360° Virtual Tour</h3>
+                        <p>Click below to experience immersive virtual walkthrough</p>
+                        <button class="btn-primary" onclick="openVirtualTour()">
+                            Start Virtual Tour
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="investment-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Smart Investment</h2>
+                <p>Why Elite Bungalows is your best investment choice</p>
+            </div>
+            <div class="investment-grid">
+                <div class="investment-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>20% Appreciation</h4>
+                    <p>Average annual property value growth</p>
+                </div>
+                <div class="investment-card">
+                    <i class="fas fa-trophy"></i>
+                    <h4>Award Winning</h4>
+                    <p>Best luxury project 2024</p>
+                </div>
+                <div class="investment-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>RERA Approved</h4>
+                    <p>100% legal and transparent</p>
+                </div>
+                <div class="investment-card">
+                    <i class="fas fa-home"></i>
+                    <h4>Ready to Move</h4>
+                    <p>Quick possession available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2>World-Class Amenities</h2>
+                <p>Experience luxury at every corner</p>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-item">
+                    <i class="fas fa-swimming-pool"></i>
+                    <h4>Swimming Pool</h4>
+                    <p>Olympic size temperature controlled pool</p>
+                </div>
+                <div class="amenity-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <h4>Fitness Center</h4>
+                    <p>State-of-the-art gym with personal trainers</p>
+                </div>
+                <div class="amenity-item">
+                    <i class="fas fa-tree"></i>
+                    <h4>Landscaped Gardens</h4>
+                    <p>Beautifully maintained green spaces</p>
+                </div>
+                <div class="amenity-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>24/7 Security</h4>
+                    <p>CCTV surveillance and security personnel</p>
+                </div>
+                <div class="amenity-item">
+                    <i class="fas fa-gamepad"></i>
+                    <h4>Club House</h4>
+                    <p>Recreation facilities for all ages</p>
+                </div>
+                <div class="amenity-item">
+                    <i class="fas fa-car"></i>
+                    <h4>Valet Parking</h4>
+                    <p>Ample parking space with valet service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Project Gallery</h2>
+                <p>Take a visual tour of our luxury bungalows</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=300" alt="Living Room">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=300" alt="Bedroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=300" alt="Kitchen">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=300" alt="Bathroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Schedule a site visit or request more information</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Site Address</h4>
+                            <p>Premium Location, South City<br>Mumbai - 400001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@elitebungalows.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <!-- Contact Form ko update karo -->
+                    <form id="inquiryForm" action="php/submit_contact.php" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="project_type" required>
+                                <option value="">Interested In</option>
+                                <option value="3bhk">3 BHK Bungalow</option>
+                                <option value="4bhk">4 BHK Bungalow</option>
+                                <option value="5bhk">5 BHK Bungalow</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Inquiry</button>
+                    </form>
+
+                    <script>
+                        // Contact form submission
+                        document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+                            e.preventDefault();
+
+                            const formData = new FormData(this);
+
+                            fetch(this.action, {
+                                method: 'POST',
+                                body: formData
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        alert(data.message);
+                                        this.reset();
+                                    } else {
+                                        alert(data.message);
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                    alert('Sorry, there was an error submitting your inquiry.');
+                                });
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite Bungalows</h3>
+                    <p>Creating luxury living spaces that redefine modern lifestyle with elegance and comfort.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">RERA Number: A123456789</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Elite Bungalows. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919876543210" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
